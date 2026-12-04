@@ -8,7 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-import org.rbi.userservice.security.StringCryptoConverter;
+import org.rbi.kyc.commons.security.StringCryptoConverter;
 
 @Builder
 @Entity

@@ -16,6 +16,10 @@
 	<description>DigiLocker Mock Integration and Identity Verification Service</description>
 
 	<dependencies>
+	    <dependency>
+	        <groupId>org.rbi.kyc</groupId>
+	        <artifactId>KycCommons</artifactId>
+	    </dependency>
 		<!-- Web -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

@@ -1,6 +1,6 @@
-package org.rbi.bankservice.event;
+package org.rbi.kyc.commons.event;
 
-import java.util.Map;
+import java.time.LocalDateTime;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -10,9 +10,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class KycDataEvent {
+public class OtpVerifiedEvent {
     private String userId;
-    private String bankId;
-    private String consentId;
-    private Map<String, Object> kycData;
+    private Long otpRequestId;
+    private LocalDateTime verifiedAt;
 }

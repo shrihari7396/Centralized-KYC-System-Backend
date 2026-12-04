@@ -1,6 +1,6 @@
 package org.rbi.notificationService.kafka;
 
-import org.rbi.notificationService.dto.NotificationEvent;
+import org.rbi.kyc.commons.event.NotificationEvent;
 import org.rbi.notificationService.service.NotificationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

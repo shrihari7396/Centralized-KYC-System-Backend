@@ -16,6 +16,10 @@
     <description>KYC Event Notification and Transactional Email Dispatcher</description>
 
     <dependencies>
+        <dependency>
+            <groupId>org.rbi.kyc</groupId>
+            <artifactId>KycCommons</artifactId>
+        </dependency>
         <!-- Spring Mail -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

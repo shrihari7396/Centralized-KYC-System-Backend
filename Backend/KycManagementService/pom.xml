@@ -17,6 +17,10 @@
     <description>Core KYC Identity Verification Authority and Token Issuer</description>
 
     <dependencies>
+        <dependency>
+            <groupId>org.rbi.kyc</groupId>
+            <artifactId>KycCommons</artifactId>
+        </dependency>
         <!-- Web -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

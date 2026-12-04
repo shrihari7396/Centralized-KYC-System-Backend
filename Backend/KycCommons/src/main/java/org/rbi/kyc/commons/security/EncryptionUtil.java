@@ -1,7 +1,8 @@
-package org.rbi.bankservice.security;
+package org.rbi.kyc.commons.security;
 
 import jakarta.annotation.PostConstruct;
 import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.Base64;
 import javax.crypto.Cipher;
@@ -12,14 +13,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
-/**
- * AES-256-GCM encryption utility for transparent database field encryption. Uses a random 12-byte
- * IV prepended to the ciphertext for each encryption operation.
- */
 @Component
 @Lazy(false)
 public class EncryptionUtil {
-
     private static final String ALGORITHM = "AES/GCM/NoPadding";
     private static final int GCM_IV_LENGTH = 12;
     private static final int GCM_TAG_LENGTH = 128;
@@ -42,15 +38,12 @@ public class EncryptionUtil {
             new SecureRandom().nextBytes(iv);
 
             Cipher cipher = Cipher.getInstance(ALGORITHM);
-            GCMParameterSpec spec = new GCMParameterSpec(GCM_TAG_LENGTH, iv);
-            cipher.init(Cipher.ENCRYPT_MODE, secretKey, spec);
+            cipher.init(Cipher.ENCRYPT_MODE, secretKey, new GCMParameterSpec(GCM_TAG_LENGTH, iv));
 
-            byte[] encrypted = cipher.doFinal(plainText.getBytes("UTF-8"));
-
+            byte[] encrypted = cipher.doFinal(plainText.getBytes(StandardCharsets.UTF_8));
             ByteBuffer byteBuffer = ByteBuffer.allocate(iv.length + encrypted.length);
             byteBuffer.put(iv);
             byteBuffer.put(encrypted);
-
             return Base64.getEncoder().encodeToString(byteBuffer.array());
         } catch (Exception e) {
             throw new RuntimeException("Error encrypting data", e);
@@ -61,7 +54,6 @@ public class EncryptionUtil {
         if (encryptedText == null) return null;
         try {
             byte[] decoded = Base64.getDecoder().decode(encryptedText);
-
             ByteBuffer byteBuffer = ByteBuffer.wrap(decoded);
             byte[] iv = new byte[GCM_IV_LENGTH];
             byteBuffer.get(iv);
@@ -69,11 +61,8 @@ public class EncryptionUtil {
             byteBuffer.get(cipherText);
 
             Cipher cipher = Cipher.getInstance(ALGORITHM);
-            GCMParameterSpec spec = new GCMParameterSpec(GCM_TAG_LENGTH, iv);
-            cipher.init(Cipher.DECRYPT_MODE, secretKey, spec);
-
-            byte[] decrypted = cipher.doFinal(cipherText);
-            return new String(decrypted, "UTF-8");
+            cipher.init(Cipher.DECRYPT_MODE, secretKey, new GCMParameterSpec(GCM_TAG_LENGTH, iv));
+            return new String(cipher.doFinal(cipherText), StandardCharsets.UTF_8);
         } catch (Exception e) {
             throw new RuntimeException("Error decrypting data", e);
         }
@@ -83,10 +72,8 @@ public class EncryptionUtil {
         int len = hex.length();
         byte[] data = new byte[len / 2];
         for (int i = 0; i < len; i += 2) {
-            data[i / 2] =
-                    (byte)
-                            ((Character.digit(hex.charAt(i), 16) << 4)
-                                    + Character.digit(hex.charAt(i + 1), 16));
+            data[i / 2] = (byte) ((Character.digit(hex.charAt(i), 16) << 4)
+                    + Character.digit(hex.charAt(i + 1), 16));
         }
         return data;
     }

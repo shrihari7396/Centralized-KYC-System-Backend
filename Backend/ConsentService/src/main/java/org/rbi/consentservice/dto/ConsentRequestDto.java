@@ -7,6 +7,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.rbi.consentservice.enums.ConsentDocumentType;
+import org.rbi.kyc.commons.enums.DocumentType;
 
 @Data
 @Builder
@@ -23,5 +24,5 @@ public class ConsentRequestDto {
     private String consentId;
 
     @NotNull(message = "Requested documents are required")
-    private List<ConsentDocumentType> requestedDocuments;
+    private List<DocumentType> requestedDocuments;
 }

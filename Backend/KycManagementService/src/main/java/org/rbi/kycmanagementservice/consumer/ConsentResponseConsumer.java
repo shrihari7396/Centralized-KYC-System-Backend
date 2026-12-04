@@ -5,12 +5,12 @@ import java.util.Map;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.rbi.kycmanagementservice.configs.KafkaConstants;
-import org.rbi.kycmanagementservice.dto.DocumentType;
+import org.rbi.kyc.commons.constants.KafkaConstants;
+import org.rbi.kyc.commons.enums.DocumentType;
 import org.rbi.kycmanagementservice.entity.KycRecord;
-import org.rbi.kycmanagementservice.enums.ConsentStatus;
-import org.rbi.kycmanagementservice.event.ConsentResponseEvent;
-import org.rbi.kycmanagementservice.event.KycDataEvent;
+import org.rbi.kyc.commons.enums.ConsentStatus;
+import org.rbi.kyc.commons.event.ConsentResponseEvent;
+import org.rbi.kyc.commons.event.KycDataEvent;
 import org.rbi.kycmanagementservice.repository.KycRecordRepository;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -60,8 +60,8 @@ public class ConsentResponseConsumer {
                 KycDataEvent dataEvent =
                         KycDataEvent.builder()
                                 .userId(event.getUserId())
-                                .bankId(event.getBankId())
-                                .consentId(event.getConsentId())
+                                .bankId(event.getBankId() != null ? event.getBankId().toString() : null)
+                                .consentId(event.getConsentId() != null ? event.getConsentId().toString() : null)
                                 .kycData(kycData)
                                 .build();
 

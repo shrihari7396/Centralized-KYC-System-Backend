@@ -11,10 +11,11 @@ import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.rbi.bankservice.client.UserFeignClient;
-import org.rbi.bankservice.config.KafkaConstants;
+import org.rbi.kyc.commons.constants.KafkaConstants;
 import org.rbi.bankservice.dto.*;
 import org.rbi.bankservice.entity.*;
-import org.rbi.bankservice.event.CreateOtpEvent;
+import org.rbi.kyc.commons.event.CreateOtpEvent;
+import org.rbi.kyc.commons.enums.DocumentType;
 import org.rbi.bankservice.exception.*;
 import org.rbi.bankservice.logging.KafkaLogProducer;
 import org.rbi.bankservice.repository.BankCustomerMongoRepository;
@@ -147,7 +148,7 @@ public class BankServiceImpl implements BankService {
 
         saveOtp(finalotp, email);
         redisTemplate.delete("otp_attempts:" + email);
-        kafkaTemplate.send(KafkaConstants.OTP_CREATED_TOPIC, event);
+        kafkaTemplate.send(KafkaConstants.BANKSERVICE_OTP_TOPIC, event);
 
         kafkaLogProducer.logInfo("OTP_SENT", java.util.Map.of("email", maskEmail(email)));
 

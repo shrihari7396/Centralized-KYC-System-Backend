@@ -1,7 +1,7 @@
 package org.rbi.notificationService.service;
 
 import java.util.List;
-import org.rbi.notificationService.dto.NotificationEvent;
+import org.rbi.kyc.commons.event.NotificationEvent;
 import org.rbi.notificationService.model.Notification;
 import org.rbi.notificationService.model.NotificationStatus;
 

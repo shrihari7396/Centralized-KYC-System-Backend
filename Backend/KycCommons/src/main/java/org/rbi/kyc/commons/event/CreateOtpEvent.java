@@ -1,6 +1,5 @@
-package org.rbi.bankservice.dto;
+package org.rbi.kyc.commons.event;
 
-import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -10,12 +9,11 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserDto {
-    private String userId;
+public class CreateOtpEvent {
     private String firstName;
     private String lastName;
     private String email;
-    private String phone;
-    private List<String> roles;
-    private String status;
+    private String otp;
+    private String serviceType;
+    private String consentId;
 }

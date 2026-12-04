@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.rbi.kycmanagementservice.security.StringCryptoConverter;
+import org.rbi.kyc.commons.security.StringCryptoConverter;
 
 @Entity
 @Table(name = "kyc_entities")

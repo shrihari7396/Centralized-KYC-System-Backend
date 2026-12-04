@@ -1,4 +1,4 @@
-package org.rbi.bankservice.dto;
+package org.rbi.kyc.commons.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.Instant;
@@ -23,6 +23,8 @@ public class ApiErrorResponse {
     private Instant timestamp;
     private String correlationId;
     private List<InvalidParameter> invalidParameters;
+    private String code;
+    private List<ValidationError> validationErrors;
 
     @Data
     @Builder
@@ -32,5 +34,15 @@ public class ApiErrorResponse {
         private String field;
         private Object rejectedValue;
         private String message;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ValidationError {
+        private String field;
+        private String message;
+        private Object rejectedValue;
     }
 }

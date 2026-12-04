@@ -1,9 +1,13 @@
-package org.rbi.bankservice.event;
+package org.rbi.kyc.commons.event;
 
 import java.util.List;
 import java.util.UUID;
-import lombok.*;
-import org.rbi.bankservice.entity.DocumentType;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.rbi.kyc.commons.enums.ConsentStatus;
+import org.rbi.kyc.commons.enums.DocumentType;
 
 @Data
 @Builder

@@ -5,7 +5,7 @@ import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.rbi.bankservice.entity.DocumentType;
+import org.rbi.kyc.commons.enums.DocumentType;
 
 @Data
 @NoArgsConstructor

@@ -1,7 +1,7 @@
 package org.rbi.logmonitoringsystem.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.rbi.logmonitoringsystem.dtos.LogEventDTO;
+import org.rbi.kyc.commons.logging.LogEventDTO;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;

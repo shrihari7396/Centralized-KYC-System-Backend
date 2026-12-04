@@ -8,11 +8,11 @@ import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.kyc.digilockerService.client.UserClient;
-import org.kyc.digilockerService.config.KafkaConstants;
+import org.rbi.kyc.commons.constants.KafkaConstants;
 import org.kyc.digilockerService.dto.OtpGenerateRequest;
 import org.kyc.digilockerService.dto.UserDto;
 import org.kyc.digilockerService.event.Address;
-import org.kyc.digilockerService.event.DigiLockerDataFetchedEvent;
+import org.rbi.kyc.commons.event.DigiLockerDataFetchedEvent;
 import org.kyc.digilockerService.exceptions.InValidOtpException;
 import org.kyc.digilockerService.kafka.CreateOtpEvent;
 import org.kyc.digilockerService.logging.KafkaLogProducer;
@@ -62,7 +62,7 @@ public class DigilockerServiceImpl implements DigilockerService {
         saveOtp(key, finalotp);
         // Note: Raw OTP output to stdout purged for security compliance
         log.info("Securely generated DigiLocker OTP for email: {}", maskEmail(key));
-        kafkaTemplate.send(KafkaConstants.OTP_CREATED_TOPIC, event.getEmail(), event);
+        kafkaTemplate.send(KafkaConstants.DIGILOCKER_OTP_TOPIC, event.getEmail(), event);
 
         kafkaLogProducer.logInfo(
                 "OTP_SENT", Map.of("email", maskEmail(otpGenerateRequest.getEmail())));

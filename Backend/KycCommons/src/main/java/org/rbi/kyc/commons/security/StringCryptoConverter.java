@@ -1,17 +1,12 @@
-package org.rbi.userservice.security;
+package org.rbi.kyc.commons.security;
 
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 import org.springframework.stereotype.Component;
 
-/**
- * JPA AttributeConverter that transparently encrypts String fields on write and decrypts on read
- * using AES-256-GCM via EncryptionUtil.
- */
 @Converter
 @Component
 public class StringCryptoConverter implements AttributeConverter<String, String> {
-
     private final EncryptionUtil encryptionUtil;
 
     public StringCryptoConverter(EncryptionUtil encryptionUtil) {

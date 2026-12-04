@@ -16,15 +16,15 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.rbi.consentservice.client.BankFeignClient;
 import org.rbi.consentservice.client.UserFeignClient;
-import org.rbi.consentservice.config.KafkaTopicNameConstants;
+import org.rbi.kyc.commons.constants.KafkaConstants;
 import org.rbi.consentservice.dto.*;
 import org.rbi.consentservice.entity.ConsentRecord;
 import org.rbi.consentservice.enums.ConsentDocumentType;
 import org.rbi.consentservice.enums.ConsentStatus;
-import org.rbi.consentservice.event.ConsentResponseEvent;
-import org.rbi.consentservice.event.CreateOtpEvent;
-import org.rbi.consentservice.event.DocumentType;
-import org.rbi.consentservice.event.NotificationEvent;
+import org.rbi.kyc.commons.event.ConsentResponseEvent;
+import org.rbi.kyc.commons.event.CreateOtpEvent;
+import org.rbi.kyc.commons.enums.DocumentType;
+import org.rbi.kyc.commons.event.NotificationEvent;
 import org.rbi.consentservice.exception.ConsentExpiredException;
 import org.rbi.consentservice.exception.ConsentNotFoundException;
 import org.rbi.consentservice.exception.ConsentRejectedException;
@@ -132,7 +132,7 @@ public class ConsentServiceImpl implements ConsentService {
                                         userEmail))
                         .build();
 
-        kafkaTemplate.send(KafkaTopicNameConstants.NOTIFICATION_EVENTS_TOPIC, notifEvent);
+        kafkaTemplate.send(KafkaConstants.NOTIFICATION_EVENTS_TOPIC, notifEvent);
         log.info("Published NotificationEvent to Kafka for consent: {}", saved.getId());
 
         kafkaLogProducer.logInfo(
@@ -156,7 +156,7 @@ public class ConsentServiceImpl implements ConsentService {
                         .consentId(record.getId())
                         .build();
 
-        kafkaTemplate.send(KafkaTopicNameConstants.OTP_CREATED_TOPIC, otpEvent);
+        kafkaTemplate.send(KafkaConstants.CONSENT_OTP_TOPIC, otpEvent);
         log.info("Sent CreateOtpEvent via Kafka to EmailService for consent {}", record.getId());
     }
 
@@ -333,7 +333,7 @@ public class ConsentServiceImpl implements ConsentService {
                         .message("Consent Approved for " + updated.getUserId())
                         .timestamp(System.currentTimeMillis())
                         .build();
-        kafkaTemplate.send(KafkaTopicNameConstants.NOTIFICATION_EVENTS_TOPIC, bankNotif);
+        kafkaTemplate.send(KafkaConstants.NOTIFICATION_EVENTS_TOPIC, bankNotif);
 
         kafkaLogProducer.logInfo(
                 "CONSENT_APPROVED",
@@ -411,7 +411,7 @@ public class ConsentServiceImpl implements ConsentService {
                         .message("Consent Rejected for user " + record.getUserId())
                         .timestamp(System.currentTimeMillis())
                         .build();
-        kafkaTemplate.send(KafkaTopicNameConstants.NOTIFICATION_EVENTS_TOPIC, bankNotif);
+        kafkaTemplate.send(KafkaConstants.NOTIFICATION_EVENTS_TOPIC, bankNotif);
 
         List<DocumentType> docs = new ArrayList<>();
         try {

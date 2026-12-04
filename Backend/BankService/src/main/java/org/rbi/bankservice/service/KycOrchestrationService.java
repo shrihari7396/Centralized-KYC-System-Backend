@@ -7,13 +7,13 @@ import java.util.UUID;
 
 import lombok.RequiredArgsConstructor;
 import org.rbi.bankservice.client.UserFeignClient;
-import org.rbi.bankservice.config.KafkaConstants;
+import org.rbi.kyc.commons.constants.KafkaConstants;
 import org.rbi.bankservice.dto.BankKycInitiateRequest;
-import org.rbi.bankservice.dto.UserDto;
+import org.rbi.kyc.commons.dto.UserDto;
 import org.rbi.bankservice.entity.BankCustomer;
 import org.rbi.bankservice.entity.Consent;
 import org.rbi.bankservice.entity.KycStatus;
-import org.rbi.bankservice.event.ConsentRequestEvent;
+import org.rbi.kyc.commons.event.ConsentRequestEvent;
 import org.rbi.bankservice.exception.AlreadyVerifiedException;
 import org.rbi.bankservice.exception.KycNotVerifiedException;
 import org.rbi.bankservice.exception.UserNotFoundException;

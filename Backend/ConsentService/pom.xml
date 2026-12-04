@@ -16,6 +16,10 @@
 	<description>Consent Lifecycle Management Service for Secure Data Sharing</description>
 
 	<dependencies>
+	    <dependency>
+	        <groupId>org.rbi.kyc</groupId>
+	        <artifactId>KycCommons</artifactId>
+	    </dependency>
 		<!-- Web -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

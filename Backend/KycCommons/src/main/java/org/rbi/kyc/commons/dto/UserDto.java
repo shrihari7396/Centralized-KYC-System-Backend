@@ -1,20 +1,21 @@
-package org.rbi.bankservice.event;
+package org.rbi.kyc.commons.dto;
 
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.rbi.bankservice.entity.DocumentType;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ConsentRequestEvent {
+public class UserDto {
     private String userId;
+    private String firstName;
+    private String lastName;
     private String email;
-    private String bankId;
-    private String consentId;
-    private List<DocumentType> requestedDocuments;
+    private String phone;
+    private List<String> roles;
+    private String status;
 }

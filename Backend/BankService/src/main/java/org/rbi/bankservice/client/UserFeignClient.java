@@ -1,6 +1,6 @@
 package org.rbi.bankservice.client;
 
-import org.rbi.bankservice.dto.UserDto;
+import org.rbi.kyc.commons.dto.UserDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

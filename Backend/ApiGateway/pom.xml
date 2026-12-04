@@ -16,6 +16,10 @@
     <description>Spring Cloud Gateway Edge Service with Rate Limiting and JWT Authentication</description>
 
     <dependencies>
+        <dependency>
+            <groupId>org.rbi.kyc</groupId>
+            <artifactId>KycCommons</artifactId>
+        </dependency>
         <!-- Spring Cloud Gateway -->
         <dependency>
             <groupId>org.springframework.cloud</groupId>

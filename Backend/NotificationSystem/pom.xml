@@ -16,6 +16,10 @@
 	<description>Real-time Multi-Instance Push Notification and WebSocket Routing Service</description>
 
 	<dependencies>
+	    <dependency>
+	        <groupId>org.rbi.kyc</groupId>
+	        <artifactId>KycCommons</artifactId>
+	    </dependency>
 		<!-- Actuator & Prometheus -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.rbi.logmonitoringsystem.dtos.LogEventDTO;
+import org.rbi.kyc.commons.logging.LogEventDTO;
 import org.rbi.logmonitoringsystem.entity.LogEntity;
 import org.rbi.logmonitoringsystem.repository.LogRepository;
 import org.springframework.kafka.annotation.KafkaListener;

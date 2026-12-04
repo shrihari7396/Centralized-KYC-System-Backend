@@ -7,15 +7,19 @@ import java.util.Map;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.rbi.userservice.DTO.*;
+import org.rbi.kyc.commons.dto.UserDto;
+import org.rbi.userservice.DTO.LoginResponseDto;
+import org.rbi.userservice.DTO.OtpRequestDto;
+import org.rbi.userservice.DTO.OtpVerificationDto;
+import org.rbi.userservice.DTO.RegisterDTO;
 import org.rbi.userservice.Model.Role;
 import org.rbi.userservice.Model.UserEntity;
 import org.rbi.userservice.Model.UserStatus;
 import org.rbi.userservice.Repository.UserRepository;
-import org.rbi.userservice.config.KafkaTopicNameConstants;
+import org.rbi.kyc.commons.constants.KafkaConstants;
 import org.rbi.userservice.exception.InValidOtpException;
 import org.rbi.userservice.exception.UserNotFoundException;
-import org.rbi.userservice.kafkaEvents.CreateOtpEvent;
+import org.rbi.kyc.commons.event.CreateOtpEvent;
 import org.rbi.userservice.logging.KafkaLogProducer;
 import org.rbi.userservice.service.JWTService;
 import org.rbi.userservice.service.UserService;
@@ -70,7 +74,7 @@ public class UserServiceImpl implements UserService {
         saveOtp(finalOtp, key);
         redisTemplate.delete("otp_attempts:" + key);
 
-        kafkaTemplate.send(KafkaTopicNameConstants.OTP_CREATED_TOPIC, event);
+        kafkaTemplate.send(KafkaConstants.USERSERVICE_OTP_TOPIC, event);
         kafkaLogProducer.logInfo("OTP_SENT", Map.of("key", maskEmail(key)));
 
         return true;
@@ -223,7 +227,7 @@ public class UserServiceImpl implements UserService {
                 .email(user.getEmail())
                 .phone(user.getPhone())
                 .roles(List.of(user.getRoles() != null ? user.getRoles().name() : "USER"))
-                .status(user.getStatus())
+                .status(user.getStatus() != null ? user.getStatus().name() : null)
                 .build();
     }
 
