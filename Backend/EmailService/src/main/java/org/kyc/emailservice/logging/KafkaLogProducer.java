@@ -3,8 +3,11 @@ package org.kyc.emailservice.logging;
 import java.time.Instant;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
+import org.rbi.kyc.commons.constants.KafkaConstants;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
+import org.rbi.kyc.commons.logging.LogEventDTO;
+import org.rbi.kyc.commons.logging.LogLevel;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,15 +20,15 @@ public class KafkaLogProducer {
     private String serviceId;
 
     public void logInfo(String eventType, Map<String, Object> payload) {
-        sendLog("log-info", eventType, LogLevel.INFO, payload);
+        sendLog(KafkaConstants.LOG_INFO_TOPIC, eventType, LogLevel.INFO, payload);
     }
 
     public void logWarning(String eventType, Map<String, Object> payload) {
-        sendLog("log-warning", eventType, LogLevel.WARNING, payload);
+        sendLog(KafkaConstants.LOG_WARNING_TOPIC, eventType, LogLevel.WARNING, payload);
     }
 
     public void logError(String eventType, Map<String, Object> payload) {
-        sendLog("log-error", eventType, LogLevel.ERROR, payload);
+        sendLog(KafkaConstants.LOG_ERROR_TOPIC, eventType, LogLevel.ERROR, payload);
     }
 
     private void sendLog(

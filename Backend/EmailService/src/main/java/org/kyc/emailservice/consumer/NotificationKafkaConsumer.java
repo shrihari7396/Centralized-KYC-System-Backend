@@ -4,7 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.kyc.emailservice.config.AppConstants;
-import org.kyc.emailservice.event.KycVerificationSuccessEvent;
+import org.rbi.kyc.commons.constants.KafkaConstants;
+import org.rbi.kyc.commons.event.KycVerificationSuccessEvent;
 import org.kyc.emailservice.service.EmailSenderService;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
@@ -17,7 +18,9 @@ public class NotificationKafkaConsumer {
     private final EmailSenderService emailSenderService;
     private final ObjectMapper objectMapper;
 
-    @KafkaListener(topics = AppConstants.SUCCESS_TOPIC, groupId = AppConstants.KAFKA_GROUP_ID)
+    @KafkaListener(
+            topics = KafkaConstants.KYC_VERIFICATION_SUCCESS_TOPIC,
+            groupId = AppConstants.KAFKA_GROUP_ID)
     public void consumeKycSuccess(String message) {
         KycVerificationSuccessEvent event = null;
         try {

@@ -10,7 +10,7 @@ import org.rbi.bankservice.dto.BypassRequestDto;
 import org.rbi.bankservice.dto.TimelineEvent;
 import org.rbi.bankservice.entity.BankCustomer;
 import org.rbi.bankservice.entity.BankCustomerKycData;
-import org.rbi.bankservice.entity.DocumentType;
+import org.rbi.kyc.commons.enums.DocumentType;
 import org.rbi.bankservice.service.BankService;
 import org.rbi.bankservice.service.KycOrchestrationService;
 import org.springframework.http.ResponseEntity;
@@ -37,6 +37,7 @@ public class BankKycController {
     }
 
     @PostMapping("/bypass")
+    @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<BankCustomer> adminBypass(@RequestBody @Valid BypassRequestDto req) {
         return ResponseEntity.ok(bankSvc.bypassKyc(req));
     }

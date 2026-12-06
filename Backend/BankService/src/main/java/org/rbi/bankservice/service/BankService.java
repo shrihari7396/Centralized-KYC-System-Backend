@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 import org.rbi.bankservice.dto.*;
 import org.rbi.bankservice.entity.*;
+import org.rbi.kyc.commons.enums.DocumentType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

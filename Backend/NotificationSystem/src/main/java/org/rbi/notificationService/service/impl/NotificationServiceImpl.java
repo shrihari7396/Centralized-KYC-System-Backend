@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.rbi.notificationService.dto.NotificationEvent;
+import org.rbi.kyc.commons.event.NotificationEvent;
 import org.rbi.notificationService.model.Notification;
 import org.rbi.notificationService.model.NotificationStatus;
 import org.rbi.notificationService.repository.NotificationRepository;

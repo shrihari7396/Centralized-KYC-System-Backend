@@ -2,7 +2,7 @@ package org.kyc.emailservice.service.impl;
 
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
-import org.kyc.emailservice.event.CreateOtpEvent;
+import org.rbi.kyc.commons.event.CreateOtpEvent;
 import org.kyc.emailservice.logging.KafkaLogProducer;
 import org.kyc.emailservice.service.EmailSenderService;
 import org.kyc.emailservice.service.template.emailTemplates.EmailTemplateFactory;

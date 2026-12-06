@@ -2,6 +2,7 @@ package org.rbi.userservice.service;
 
 import org.rbi.userservice.DTO.*;
 import org.rbi.userservice.Model.UserStatus;
+import org.rbi.kyc.commons.dto.UserDto;
 
 public interface UserService {
     Boolean sendOtp(OtpRequestDto otpRequestDto);

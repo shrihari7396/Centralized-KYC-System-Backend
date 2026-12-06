@@ -1,8 +1,8 @@
 package org.kyc.emailservice.service;
 
 import jakarta.mail.MessagingException;
-import org.kyc.emailservice.event.CreateOtpEvent;
-import org.kyc.emailservice.event.KycVerificationSuccessEvent;
+import org.rbi.kyc.commons.event.CreateOtpEvent;
+import org.rbi.kyc.commons.event.KycVerificationSuccessEvent;
 
 public interface EmailSenderService {
 
